@@ -10,6 +10,8 @@ public class PlatformerPlayer : MonoBehaviour {
 	private BoxCollider2D box;
 	private Rigidbody2D body;
 	private Animator anim;
+	public static List<Fruit> Inv = new List<Fruit>();
+
 	
 
 
