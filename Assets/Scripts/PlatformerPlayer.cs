@@ -62,4 +62,13 @@ public class PlatformerPlayer : MonoBehaviour {
 
 
 	}
+
+	private void OnTriggerEnter(Collider C) {
+        if (C.gameObject.tag == "Trap") {
+            ;
+        }
+    }
+    private void OnTriggerExit(Collider C) {
+        if (C.gameObject.tag == "Trap") {
+        }
 }
