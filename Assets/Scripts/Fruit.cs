@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class Fruit : MonoBehaviour
 {
+    [SerializeField] private points;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -16,8 +17,8 @@ public class Fruit : MonoBehaviour
 
     private void OnTriggerEnter(Collider C) {
         if (C.gameObject.tag == "Player") {
-            gameObject.SetActive(false);
-            PlatformerPlayer.Inv.Add(this);
+            FruitManager.Instance.AddFruit(points);
+            Destroy(gameObject);
         }
     }
     private void OnTriggerExit(Collider C) {
