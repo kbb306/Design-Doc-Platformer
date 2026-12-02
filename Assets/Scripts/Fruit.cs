@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Fruit : MonoBehaviour
+public class Fruit : Spawnable
 {
-    [SerializeField] private points;
+    [SerializeField] private int points;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

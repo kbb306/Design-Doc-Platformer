@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlatformerPlayer : MonoBehaviour {
+public class PlatformerPlayer : Spawnable {
 	public float speed = 4.5f;
 	public float jumpForce = 12.0f;
-
+	private Vector3 spawnpoint;
 	private BoxCollider2D box;
 	private Rigidbody2D body;
 	private Animator anim;
@@ -19,6 +19,7 @@ public class PlatformerPlayer : MonoBehaviour {
 		box = GetComponent<BoxCollider2D>();
 		body = GetComponent<Rigidbody2D>();
 		anim = GetComponent<Animator>();
+		spawnpoint = transform.position;
 	}
 	
 	void Update() {
@@ -65,7 +66,7 @@ public class PlatformerPlayer : MonoBehaviour {
 
 	private void OnTriggerEnter(Collider C) {
         if (C.gameObject.tag == "Trap") {
-            ;
+            Spawn(spawnpoint);
         }
     }
     private void OnTriggerExit(Collider C) {
