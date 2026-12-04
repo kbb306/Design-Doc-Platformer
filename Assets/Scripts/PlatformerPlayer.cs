@@ -69,12 +69,12 @@ public class PlatformerPlayer : Spawnable {
 
 	}
 
-	private void OnTriggerEnter(Collider C) {
+	private void OnTriggerEnter2D(Collider2D C) {
         if (C.gameObject.tag == "Trap") {
             Spawn(spawnpoint);
         }
     }
-    private void OnTriggerExit(Collider C) {
+    private void OnTriggerExit2D(Collider2D C) {
         if (C.gameObject.tag == "Trap") {
         }
 	}
