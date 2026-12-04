@@ -140,7 +140,7 @@ MonoBehaviour:
   jumpForce: 12
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
 --- !u!4 &68665324 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 936122963744313208, guid: ba95ad101a3bbfa4ebd2b21a0471cfa4, type: 3}
