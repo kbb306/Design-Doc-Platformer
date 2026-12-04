@@ -191,7 +191,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.2, y: 0.25}
-  m_EdgeRadius: 1
+  m_EdgeRadius: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2464,6 +2464,10 @@ PrefabInstance:
     - target: {fileID: 1827341571076010834, guid: ba95ad101a3bbfa4ebd2b21a0471cfa4, type: 3}
       propertyPath: m_TagString
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880605275647468819, guid: ba95ad101a3bbfa4ebd2b21a0471cfa4, type: 3}
+      propertyPath: m_GravityScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
