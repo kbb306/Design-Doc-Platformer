@@ -138,6 +138,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformerPlayer
   speed: 4.5
   jumpForce: 12
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!4 &68665324 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 936122963744313208, guid: ba95ad101a3bbfa4ebd2b21a0471cfa4, type: 3}
@@ -437,7 +440,7 @@ GameObject:
   - component: {fileID: 1948799948}
   - component: {fileID: 1948799947}
   - component: {fileID: 1948799949}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
