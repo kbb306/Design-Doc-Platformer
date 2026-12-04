@@ -16,7 +16,7 @@ public class Spawnable : MonoBehaviour
 
     public void Spawn(Vector3 point) {
         //Animation here
-        gameObject.SetActive(True);
+        gameObject.SetActive(true);
         transform.position = point;
     }
 }
