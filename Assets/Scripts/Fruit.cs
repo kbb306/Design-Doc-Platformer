@@ -27,7 +27,7 @@ public class Fruit : Spawnable
         }
     } 
 
-    private override void Spawn(Vector3 point) {
+    public override void Spawn(Vector3 point) {
         base.Spawn(point);
     }
 }
