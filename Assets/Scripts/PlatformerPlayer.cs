@@ -10,8 +10,7 @@ public class PlatformerPlayer : Spawnable {
 	private BoxCollider2D box;
 	private Rigidbody2D body;
 	private Animator anim;
-	public static List<Fruit> Inv = new List<Fruit>();
-
+	[SerializeField] private LayerMask groundLayer;
 	
 
 
@@ -30,27 +29,33 @@ public class PlatformerPlayer : Spawnable {
 		Vector3 min = box.bounds.min;
 		Vector2 corner1 = new Vector2(max.x, min.y - .1f);
 		Vector2 corner2 = new Vector2(min.x, min.y - .1f);
-		Collider2D hit = Physics2D.OverlapArea(corner1, corner2);
-		int jumps = 0;
-		bool grounded = false;
-		if (hit != null) {
-			jumps += 1;
-} 
-	if (jumps >= 2) {
-		grounded = true;
-	}
+		Bounds bounds = box.bounds;
+
+		Vector2 feet = new Vector2(
+			bounds.center.x,
+			bounds.min.y - 0.08f
+		);
+
+		Vector2 feetSize = new Vector2(
+			bounds.size.x * 0.8f,
+			0.1f
+		);
+
+		Collider2D hit = Physics2D.OverlapBox(
+			feet, feetSize, 0f, groundLayer
+		);
+
+		bool grounded = hit != null;
 
 
 		anim.SetFloat("speed",Mathf.Abs(deltaX));
 
 		if (!Mathf.Approximately(deltaX, 0)) {
-			transform.localScale = new Vector3(Mathf.Sign(deltaX), 1, 1);
+			GetComponent<SpriteRenderer>().flipX = deltaX < 0;
 }
 		if (grounded && Keyboard.current.spaceKey.wasPressedThisFrame){
 	body.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 }
-	body.gravityScale = (grounded && Mathf.Approximately(deltaX, 0)) ? 0 : 1;
-
 	MovingPlatform platform = null;
 	if (hit != null) {
 	platform = hit.GetComponent<MovingPlatform>();
