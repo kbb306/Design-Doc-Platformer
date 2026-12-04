@@ -3,10 +3,11 @@ using UnityEngine;
 public class Fruit : Spawnable
 {
     [SerializeField] private int points;
+    private Vector3 spawnPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        spawnPoint = transform.position; // Temporary?
     }
 
     // Update is called once per frame
@@ -25,4 +26,8 @@ public class Fruit : Spawnable
         if (C.gameObject.tag == "Player") {
         }
     } 
+
+    private override void Spawn(Vector3 point) {
+        base.Spawn(point);
+    }
 }
