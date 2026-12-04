@@ -6,6 +6,9 @@ using UnityEngine.InputSystem;
 public class PlatformerPlayer : Spawnable {
 	public float speed = 4.5f;
 	public float jumpForce = 12.0f;
+	public int maxJumps = 2;
+	private int jumpsUsed = 0;
+
 	private Vector3 spawnpoint;
 	private BoxCollider2D box;
 	private Rigidbody2D body;
@@ -55,20 +58,45 @@ public class PlatformerPlayer : Spawnable {
 
 		if (!Mathf.Approximately(deltaX, 0)) {
 			GetComponent<SpriteRenderer>().flipX = deltaX < 0;
-}
-		if (grounded && Keyboard.current.spaceKey.wasPressedThisFrame){
-	body.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-}
-	MovingPlatform platform = null;
-	if (hit != null) {
-	platform = hit.GetComponent<MovingPlatform>();
-	}
-	if (platform != null) {
-	transform.parent = platform.transform;
-	} else {
-	transform.parent = null;
-	}
+		}
 
+		if (grounded && body.linearVelocity.y <= 0f) {
+    		jumpsUsed = 0;
+		}
+
+		if (Keyboard.current.spaceKey.wasPressedThisFrame) {
+			if (grounded && jumpsUsed == 0) {
+				body.AddForce(Vector2.up * jumpForce,
+							ForceMode2D.Impulse);
+
+				jumpsUsed = 1;
+				grounded = false;
+				anim.SetTrigger("jump");
+			}
+			else if (jumpsUsed == 1 && jumpsUsed < maxJumps) {
+				body.linearVelocity = new Vector2(
+					body.linearVelocity.x, 0f
+				);
+
+				body.AddForce(Vector2.up * jumpForce,
+							ForceMode2D.Impulse);
+
+				jumpsUsed = 2;
+				grounded = false;
+				anim.SetTrigger("doubleJump");
+			}
+		}
+
+		anim.SetBool("grounded", grounded);
+		MovingPlatform platform = null;
+		if (hit != null) {
+		platform = hit.GetComponent<MovingPlatform>();
+		}
+		if (platform != null) {
+		transform.parent = platform.transform;
+		} else {
+		transform.parent = null;
+		}
 
 	}
 
