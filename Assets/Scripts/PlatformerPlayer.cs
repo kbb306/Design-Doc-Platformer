@@ -78,4 +78,10 @@ public class PlatformerPlayer : Spawnable {
         if (C.gameObject.tag == "Trap") {
         }
 	}
+
+	public override void Spawn(Vector3 point) {
+		body.linearVelocity = Vector2.zero;
+		body.angularVelocity = 0f;
+		base.Spawn(point);
+	}
 }
