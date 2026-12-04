@@ -46,6 +46,9 @@ public class PlatformerPlayer : Spawnable {
 		);
 
 		bool grounded = hit != null;
+		anim.SetFloat("speed", Mathf.Abs(deltaX));
+		anim.SetBool("grounded", grounded);
+		anim.SetBool("jump", !grounded);
 
 
 		anim.SetFloat("speed",Mathf.Abs(deltaX));
