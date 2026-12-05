@@ -49,11 +49,6 @@ public class PlatformerPlayer : Spawnable {
 		);
 
 		bool grounded = hit != null;
-		anim.SetFloat("speed", Mathf.Abs(deltaX));
-		anim.SetBool("grounded", grounded);
-		anim.SetBool("jump", !grounded);
-
-
 		anim.SetFloat("speed",Mathf.Abs(deltaX));
 
 		if (!Mathf.Approximately(deltaX, 0)) {
@@ -83,7 +78,7 @@ public class PlatformerPlayer : Spawnable {
 
 				jumpsUsed = 2;
 				grounded = false;
-				anim.SetTrigger("doubleJump");
+				anim.SetTrigger("doublejump");
 			}
 		}
 
