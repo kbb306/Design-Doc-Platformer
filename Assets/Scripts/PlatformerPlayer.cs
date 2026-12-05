@@ -175,6 +175,8 @@ touchingRightWall = Physics2D.OverlapBox(
 		jumpsUsed = 0;
     	anim.ResetTrigger("jump");
     	anim.ResetTrigger("doublejump");
+		wallJumpTimer = 0f;
+		anim.ResetTrigger("walljump");
 
 		// Death animation here
 		base.Spawn(point);
