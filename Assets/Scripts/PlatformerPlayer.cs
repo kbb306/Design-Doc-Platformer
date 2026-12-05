@@ -8,6 +8,13 @@ public class PlatformerPlayer : Spawnable {
 	public float jumpForce = 12.0f;
 	public int maxJumps = 2;
 	private int jumpsUsed = 0;
+	public float wallJumpForceX = 8f;
+	public float wallJumpForceY = 12f;
+	public float wallJumpDuration = 0.2f;
+
+	private float wallJumpTimer = 0f;
+	private bool touchingLeftWall;
+	private bool touchingRightWall;
 
 	private Vector3 spawnpoint;
 	private BoxCollider2D box;
@@ -27,8 +34,15 @@ public class PlatformerPlayer : Spawnable {
 	
 	void Update() {
 		float deltaX = (Keyboard.current.dKey.ReadValue() - Keyboard.current.aKey.ReadValue()) * speed;
-		Vector2 movement = new Vector2(deltaX, body.linearVelocity.y);
-		body.linearVelocity = movement;
+		wallJumpTimer -= Time.deltaTime;
+
+		if (wallJumpTimer <= 0f) {
+			Vector2 movement = new Vector2(
+				deltaX, body.linearVelocity.y
+			);
+
+			body.linearVelocity = movement;
+}
 		Vector3 max = box.bounds.max;
 		Vector3 min = box.bounds.min;
 		Vector2 corner1 = new Vector2(max.x, min.y - .1f);
@@ -50,9 +64,31 @@ public class PlatformerPlayer : Spawnable {
 		);
 
 		bool grounded = hit != null;
+		Vector2 wallSize = new Vector2(
+		0.1f,
+		bounds.size.y * 0.8f
+	);
+
+	Vector2 leftWall = new Vector2(
+		bounds.min.x - 0.05f,
+		bounds.center.y
+	);
+
+	Vector2 rightWall = new Vector2(
+		bounds.max.x + 0.05f,
+		bounds.center.y
+	);
+
+	touchingLeftWall = Physics2D.OverlapBox(
+		leftWall, wallSize, 0f, groundLayer
+	) != null;
+
+touchingRightWall = Physics2D.OverlapBox(
+    rightWall, wallSize, 0f, groundLayer
+) != null;
 		anim.SetFloat("speed",Mathf.Abs(deltaX));
 
-		if (!Mathf.Approximately(deltaX, 0)) {
+		if ( wallJumpTimer <= 0f && !Mathf.Approximately(deltaX, 0)) {
 			GetComponent<SpriteRenderer>().flipX = deltaX < 0;
 		}
 
@@ -69,6 +105,31 @@ public class PlatformerPlayer : Spawnable {
 				grounded = false;
 				anim.SetTrigger("jump");
 			}
+
+			else if (!grounded &&
+			wallJumpTimer <= 0f &&
+			(touchingLeftWall || touchingRightWall)) {
+
+			float direction = touchingLeftWall ? 1f : -1f;
+
+			body.linearVelocity = Vector2.zero;
+
+			body.AddForce(
+				new Vector2(
+					direction * wallJumpForceX,
+					wallJumpForceY
+				),
+				ForceMode2D.Impulse
+			);
+
+			wallJumpTimer = wallJumpDuration;
+			jumpsUsed = 1;
+
+			GetComponent<SpriteRenderer>().flipX = direction < 0;
+
+			anim.SetTrigger("walljump");
+}
+
 			else if (jumpsUsed == 1 && jumpsUsed < maxJumps) {
 				body.linearVelocity = new Vector2(
 					body.linearVelocity.x, 0f
