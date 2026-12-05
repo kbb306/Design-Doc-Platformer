@@ -83,6 +83,7 @@ public class PlatformerPlayer : Spawnable {
 		}
 
 		anim.SetBool("grounded", grounded);
+		anim.SetFloat("verticalSpeed", body.linearVelocity.y);
 		MovingPlatform platform = null;
 		if (hit != null) {
 		platform = hit.GetComponent<MovingPlatform>();
