@@ -109,6 +109,11 @@ public class PlatformerPlayer : Spawnable {
 	public override void Spawn(Vector3 point) {
 		body.linearVelocity = Vector2.zero;
 		body.angularVelocity = 0f;
+
+		jumpsUsed = 0;
+    	anim.ResetTrigger("jump");
+    	anim.ResetTrigger("doublejump");
+		
 		// Death animation here
 		base.Spawn(point);
 	}
