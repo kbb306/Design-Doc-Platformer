@@ -15,6 +15,7 @@ public class PlatformerPlayer : Spawnable {
 	private Animator anim;
 	[SerializeField] private LayerMask groundLayer;
 	
+	
 
 
 	void Start() {
@@ -113,7 +114,7 @@ public class PlatformerPlayer : Spawnable {
 		jumpsUsed = 0;
     	anim.ResetTrigger("jump");
     	anim.ResetTrigger("doublejump");
-		
+
 		// Death animation here
 		base.Spawn(point);
 	}
