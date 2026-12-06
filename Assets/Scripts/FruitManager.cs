@@ -53,7 +53,10 @@ public class FruitManager : MonoBehaviour
             {
                 candidates.Add(center);
             }
-            HashSet<GameObject> allowed = new HashSet<GameObject>();
+            
+        }
+
+         HashSet<GameObject> allowed = new HashSet<GameObject>();
             int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
             if (currentSceneNumber % 2 == 0)
             {
@@ -85,7 +88,5 @@ public class FruitManager : MonoBehaviour
                 candidates.Remove(randSpot);
                 randFruit.GetComponent<Fruit>().Spawn(randSpot);
             }
-            
-        }
     }
 }
