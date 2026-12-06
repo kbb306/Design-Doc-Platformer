@@ -3,6 +3,8 @@ using UnityEngine;
 public class Fruit : Spawnable
 {
     [SerializeField] private int points;
+    [SerializeField] private Vector3 normalScale = Vector3.one;
+    [SerializeField] private float spawnDuration = 2.5833333f;
     private Vector3 spawnPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,6 +30,12 @@ public class Fruit : Spawnable
     } 
 
     public override void Spawn(Vector3 point) {
+        transform.localScale = Vector3.zero;
+
+        GetComponent<ResizeInator>().AnimateScale(
+        normalScale, spawnDuration
+    );
+
         base.Spawn(point);
     }
 }

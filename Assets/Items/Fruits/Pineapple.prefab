@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 2267084442497332578}
   - component: {fileID: 966581331951816531}
   - component: {fileID: -997415640477573730}
+  - component: {fileID: 4524962125955395294}
+  - component: {fileID: -8649090262215592511}
   m_Layer: 0
   m_Name: Pineapple
   m_TagString: Untagged
@@ -114,3 +116,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4524962125955395294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165382073719743707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebfd674a96b83d4ca782b8541a4f7aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fruit
+  points: 0
+  normalScale: {x: 1, y: 1, z: 1}
+  spawnDuration: 2.5833333
+--- !u!114 &-8649090262215592511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165382073719743707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d7a2e8b112c4a4889a9343b20c3ee8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResizeInator

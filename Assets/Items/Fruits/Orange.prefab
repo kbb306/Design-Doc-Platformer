@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 539298029967102558}
   - component: {fileID: 3014292699346495180}
   - component: {fileID: -7406057248185564603}
+  - component: {fileID: -349105262505034215}
+  - component: {fileID: -5051345930003510029}
   m_Layer: 0
   m_Name: Orange
   m_TagString: Untagged
@@ -114,3 +116,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-349105262505034215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6489822925306381822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebfd674a96b83d4ca782b8541a4f7aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fruit
+  points: 0
+  normalScale: {x: 1, y: 1, z: 1}
+  spawnDuration: 2.5833333
+--- !u!114 &-5051345930003510029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6489822925306381822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d7a2e8b112c4a4889a9343b20c3ee8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResizeInator
