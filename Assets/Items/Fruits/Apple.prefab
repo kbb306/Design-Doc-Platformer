@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3047246955286237083}
   - component: {fileID: 3615623436637189851}
   - component: {fileID: 6627857513805286969}
+  - component: {fileID: 2305111105054220685}
   m_Layer: 0
   m_Name: Apple
   m_TagString: Untagged
@@ -143,3 +144,40 @@ MonoBehaviour:
   points: 0
   normalScale: {x: 1, y: 1, z: 1}
   spawnDuration: 2.5833333
+  despawnDuration: 0.4166667
+--- !u!58 &2305111105054220685
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472280158415053781}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.08

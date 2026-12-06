@@ -5,6 +5,7 @@ public class Fruit : Spawnable
     [SerializeField] private int points;
     [SerializeField] private Vector3 normalScale = Vector3.one;
     [SerializeField] private float spawnDuration = 2.5833333f;
+    [SerializeField] private float despawnDuration = 0.4166667f;
     private Vector3 spawnPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,16 +19,21 @@ public class Fruit : Spawnable
         
     }
 
-    private void OnTriggerEnter2D(Collider2D C) {
-        if (C.gameObject.tag == "Player") {
-            FruitManager.Instance.AddFruit(points);
-             GetComponent<Animator>().SetTrigger("despawn");
+   private void OnTriggerEnter2D(Collider2D C) {
+    if (C.gameObject.tag == "Player" &&
+        GetComponent<Collider2D>().enabled) {
 
-            GetComponent<ResizeInator>().AnimateScale(
-                Vector3.zero, spawnDuration
-            );
-        }
+        GetComponent<Collider2D>().enabled = false;
+
+        FruitManager.Instance.AddFruit(points);
+
+        GetComponent<Animator>().SetTrigger("despawn");
+
+        GetComponent<ResizeInator>().AnimateScale(
+            Vector3.zero, despawnDuration
+        );
     }
+}
     private void OnTriggerExit2D(Collider2D C) {
         if (C.gameObject.tag == "Player") {
         }
@@ -49,5 +55,9 @@ public class Fruit : Spawnable
 
 public void FinishSpawn() {
     GetComponent<Collider2D>().enabled = true;
+}
+
+public void FinishDespawn() {
+    Destroy(gameObject);
 }
 }
