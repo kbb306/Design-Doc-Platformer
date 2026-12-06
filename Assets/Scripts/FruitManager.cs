@@ -31,7 +31,7 @@ public class FruitManager : MonoBehaviour
     public void Spawner()
     {
         //Call this when a new scene is loaded.
-        
+
         HashSet<Vector3> candidates = new HashSet<Vector3>();
         GameObject[] Fruits = Resources.LoadAll<GameObject>("Items/Fruits");
         foreach (Vector3Int cell in terrainTilemap.cellBounds.allPositionsWithin)
@@ -80,10 +80,10 @@ public class FruitManager : MonoBehaviour
             
             for (int i = 0; i < 10; i++) {
             
-            Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
-            GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
-            candidates.Remove(randSpot);
-            randFruit.GetComponent<Fruit>().Spawn(randSpot);
+                Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
+                GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
+                candidates.Remove(randSpot);
+                randFruit.GetComponent<Fruit>().Spawn(randSpot);
             }
             
         }
