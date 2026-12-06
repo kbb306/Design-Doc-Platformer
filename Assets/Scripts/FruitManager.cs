@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class FruitManager : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public class FruitManager : MonoBehaviour
     public void Spawner()
     {
         HashSet<Vector3> candidates = new HashSet<Vector3>();
+        GameObject[] Fruits = Resources.LoadAll<GameObject>("Items/Fruit");
         foreach (Vector3Int cell in terrainTilemap.cellBounds.allPositionsWithin)
         {
             Vector3Int below = cell + Vector3Int.down;
@@ -49,9 +51,27 @@ public class FruitManager : MonoBehaviour
             {
                 candidates.Add(center);
             }
+            HashSet<GameObject> allowed = new HashSet<GameObject>();
             int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
-            // Get prefabs from "fruit" folder and use algorithm to determine which fruits to spawn based on level number.
+            if (currentSceneNumber % 2 == 0)
+            {
+                //Apple, Bannanas, Cherry, Kiwi
+            }
 
+            else
+            {
+                //Strawberry, Orange, Pineapple, Melon 
+            }
+
+            if (currentSceneNumber < 3)
+            {
+                //allowed.RemoveWhere(gameObject.GetComponent<Fruit>.points >= 5); What?
+            }
+            
+            Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
+            GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
+
+            
         }
     }
 }
