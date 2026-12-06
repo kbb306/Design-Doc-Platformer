@@ -26,7 +26,6 @@ public class Fruit : Spawnable
             GetComponent<ResizeInator>().AnimateScale(
                 Vector3.zero, spawnDuration
             );
-            Destroy(gameObject);
         }
     }
     private void OnTriggerExit2D(Collider2D C) {
