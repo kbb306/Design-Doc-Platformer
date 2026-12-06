@@ -141,7 +141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ebfd674a96b83d4ca782b8541a4f7aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fruit
-  points: 0
+  points: 2
   normalScale: {x: 1, y: 1, z: 1}
   spawnDuration: 2.5833333
   despawnDuration: 0.4166667
