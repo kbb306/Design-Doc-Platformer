@@ -21,6 +21,11 @@ public class Fruit : Spawnable
     private void OnTriggerEnter2D(Collider2D C) {
         if (C.gameObject.tag == "Player") {
             FruitManager.Instance.AddFruit(points);
+             GetComponent<Animator>().SetTrigger("despawn");
+
+            GetComponent<ResizeInator>().AnimateScale(
+                Vector3.zero, spawnDuration
+            );
             Destroy(gameObject);
         }
     }
