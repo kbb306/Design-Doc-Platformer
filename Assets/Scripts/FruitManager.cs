@@ -30,8 +30,10 @@ public class FruitManager : MonoBehaviour
 
     public void Spawner()
     {
+        //Call this when a new scene is loaded.
+        
         HashSet<Vector3> candidates = new HashSet<Vector3>();
-        GameObject[] Fruits = Resources.LoadAll<GameObject>("Items/Fruit");
+        GameObject[] Fruits = Resources.LoadAll<GameObject>("Items/Fruits");
         foreach (Vector3Int cell in terrainTilemap.cellBounds.allPositionsWithin)
         {
             Vector3Int below = cell + Vector3Int.down;
@@ -55,17 +57,25 @@ public class FruitManager : MonoBehaviour
             int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
             if (currentSceneNumber % 2 == 0)
             {
-                //Apple, Bannanas, Cherry, Kiwi
+                allowed.UnionWith(Fruits.Where(fruit =>
+                fruit.name == "Apple" ||
+                fruit.name == "Bananas" ||
+                fruit.name == "Cherries" ||
+                fruit.name == "Kiwi"));
             }
 
             else
             {
-                //Strawberry, Orange, Pineapple, Melon 
+                allowed.UnionWith(Fruits.Where(fruit =>
+                fruit.name == "Strawberry" ||
+                fruit.name == "Orange" ||
+                fruit.name == "Pineapple" ||
+                fruit.name == "Melon"));
             }
 
             if (currentSceneNumber < 3)
             {
-                //allowed.RemoveWhere(gameObject.GetComponent<Fruit>.points >= 5); What?
+                allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
             }
             
             for (int i = 0; i < 10; i++) {
@@ -73,6 +83,7 @@ public class FruitManager : MonoBehaviour
             Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
             GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
             candidates.Remove(randSpot);
+            randFruit.GetComponent<Fruit>().Spawn(randSpot);
             }
             
         }

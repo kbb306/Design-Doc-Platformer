@@ -3,6 +3,7 @@ using UnityEngine;
 public class Fruit : Spawnable
 {
     [SerializeField] private int points;
+    public int Points => points;
     [SerializeField] private Vector3 normalScale = Vector3.one;
     [SerializeField] private float spawnDuration = 2.5833333f;
     [SerializeField] private float despawnDuration = 0.4166667f;
