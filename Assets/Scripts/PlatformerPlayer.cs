@@ -21,7 +21,13 @@ public class PlatformerPlayer : Spawnable {
 	private Rigidbody2D body;
 	private Animator anim;
 	[SerializeField] private LayerMask groundLayer;
-	
+	[SerializeField] private Vector3 normalScale = Vector3.one;
+	[SerializeField] private float spawnDuration = 2.5833333f;
+	[SerializeField] private float despawnDuration = 2.5833333f;
+
+	private bool respawning = false;
+	private ResizeInator resize;
+		
 	
 
 
@@ -30,6 +36,8 @@ public class PlatformerPlayer : Spawnable {
 		body = GetComponent<Rigidbody2D>();
 		anim = GetComponent<Animator>();
 		spawnpoint = transform.position;
+		resize = GetComponent<ResizeInator>();
+		Spawn(spawnpoint);
 	}
 	
 	void Update() {
@@ -158,9 +166,34 @@ touchingRightWall = Physics2D.OverlapBox(
 
 	}
 
+	public void Die() {
+    if (respawning) {
+        return;
+    }
+
+    respawning = true;
+
+    transform.parent = null;
+
+    body.linearVelocity = Vector2.zero;
+    body.angularVelocity = 0f;
+    body.simulated = false;
+
+    anim.ResetTrigger("jump");
+    anim.ResetTrigger("doublejump");
+    anim.ResetTrigger("walljump");
+    anim.ResetTrigger("spawn");
+
+    anim.SetTrigger("despawn");
+
+    resize.AnimateScale(
+        Vector3.zero, despawnDuration
+    );
+}
+
 	private void OnTriggerEnter2D(Collider2D C) {
         if (C.gameObject.tag == "Trap") {
-            Spawn(spawnpoint);
+            Die();
         }
     }
     private void OnTriggerExit2D(Collider2D C) {
@@ -169,16 +202,49 @@ touchingRightWall = Physics2D.OverlapBox(
 	}
 
 	public override void Spawn(Vector3 point) {
-		body.linearVelocity = Vector2.zero;
-		body.angularVelocity = 0f;
+    respawning = true;
 
-		jumpsUsed = 0;
-    	anim.ResetTrigger("jump");
-    	anim.ResetTrigger("doublejump");
-		wallJumpTimer = 0f;
-		anim.ResetTrigger("walljump");
+    transform.parent = null;
 
-		// Death animation here
-		base.Spawn(point);
-	}
+    body.linearVelocity = Vector2.zero;
+    body.angularVelocity = 0f;
+    body.simulated = false;
+
+    jumpsUsed = 0;
+    wallJumpTimer = 0f;
+    touchingLeftWall = false;
+    touchingRightWall = false;
+
+    anim.ResetTrigger("jump");
+    anim.ResetTrigger("doublejump");
+    anim.ResetTrigger("walljump");
+    anim.ResetTrigger("despawn");
+
+    anim.SetFloat("speed", 0f);
+    anim.SetFloat("verticalSpeed", 0f);
+    anim.SetBool("grounded", false);
+
+    transform.localScale = Vector3.zero;
+
+    base.Spawn(point);
+
+    anim.SetTrigger("spawn");
+
+    resize.AnimateScale(
+        normalScale, spawnDuration
+    );
+}
+
+public void FinishSpawn() {
+    transform.localScale = normalScale;
+
+    body.simulated = true;
+    respawning = false;
+}
+
+public void FinishDespawn() {
+    Spawn(spawnpoint);
+}
+
+
 }
