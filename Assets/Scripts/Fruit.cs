@@ -30,12 +30,14 @@ public class Fruit : Spawnable
     } 
 
     public override void Spawn(Vector3 point) {
-        transform.localScale = Vector3.zero;
+    transform.localScale = Vector3.zero;
 
-        GetComponent<ResizeInator>().AnimateScale(
+    base.Spawn(point);
+
+    GetComponent<Animator>().SetTrigger("spawn");
+
+    GetComponent<ResizeInator>().AnimateScale(
         normalScale, spawnDuration
     );
-
-        base.Spawn(point);
-    }
+}
 }
