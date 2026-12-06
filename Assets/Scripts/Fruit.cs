@@ -35,6 +35,8 @@ public class Fruit : Spawnable
     } 
 
     public override void Spawn(Vector3 point) {
+    GetComponent<Collider2D>().enabled = false;
+
     transform.localScale = Vector3.zero;
 
     base.Spawn(point);
@@ -44,5 +46,9 @@ public class Fruit : Spawnable
     GetComponent<ResizeInator>().AnimateScale(
         normalScale, spawnDuration
     );
+}
+
+public void FinishSpawn() {
+    GetComponent<Collider2D>().enabled = true;
 }
 }
