@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2291146009236625415}
   - component: {fileID: 7587385687160694003}
   - component: {fileID: -2626261984439317416}
-  - component: {fileID: 7354623952860227629}
+  - component: {fileID: 566687815035348714}
   m_Layer: 0
   m_Name: Bananas
   m_TagString: Untagged
@@ -145,8 +145,8 @@ MonoBehaviour:
   normalScale: {x: 1, y: 1, z: 1}
   spawnDuration: 2.5833333
   despawnDuration: 0.4166667
---- !u!58 &7354623952860227629
-CircleCollider2D:
+--- !u!70 &566687815035348714
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -175,9 +175,10 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_Size: {x: 0.16, y: 0.16}
+  m_Direction: 0
