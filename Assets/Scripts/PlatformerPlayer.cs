@@ -195,6 +195,11 @@ touchingRightWall = Physics2D.OverlapBox(
         if (C.gameObject.tag == "Trap") {
             Die();
         }
+		if (C.gameObject.tag == "Respawn")
+		{
+			spawnpoint = transform.position;
+			// Trigger checkpoint animaion
+		}
     }
     private void OnTriggerExit2D(Collider2D C) {
         if (C.gameObject.tag == "Trap") {

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 910092529011763066}
   - component: {fileID: 3489136675279992647}
   - component: {fileID: 6925634822477047587}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spikes
   m_TagString: Untagged
   m_Icon: {fileID: 0}

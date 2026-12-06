@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8886260915777370584}
   - component: {fileID: 5672493184245730329}
   - component: {fileID: -6726725010468966136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rock Head
   m_TagString: Trap
   m_Icon: {fileID: 0}

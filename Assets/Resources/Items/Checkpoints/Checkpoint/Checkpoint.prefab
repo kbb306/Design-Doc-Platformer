@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 247377505497434461}
   - component: {fileID: 7565441542974715189}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

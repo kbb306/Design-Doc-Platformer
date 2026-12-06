@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7241589001759707184}
   - component: {fileID: 307055550513781020}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spiked Ball
   m_TagString: Trap
   m_Icon: {fileID: 0}

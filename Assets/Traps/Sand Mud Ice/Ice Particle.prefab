@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6626670949730884692}
   - component: {fileID: 2005264992458277261}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ice Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

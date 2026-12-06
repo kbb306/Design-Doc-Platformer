@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6360013473447446283}
   - component: {fileID: 6037119365070846313}
   - component: {fileID: -4086967204217548304}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fire
   m_TagString: Trap
   m_Icon: {fileID: 0}

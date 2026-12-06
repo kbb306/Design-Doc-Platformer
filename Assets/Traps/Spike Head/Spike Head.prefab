@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3738560921539482047}
   - component: {fileID: 7757065099607489014}
   - component: {fileID: -1438337967669441005}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spike Head
   m_TagString: Trap
   m_Icon: {fileID: 0}
