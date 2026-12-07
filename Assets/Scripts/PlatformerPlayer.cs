@@ -25,6 +25,7 @@ public class PlatformerPlayer : Spawnable {
 	[SerializeField] private float spawnDuration = 2.5833333f;
 	[SerializeField] private float despawnDuration = 2.5833333f;
 
+	private int lives = 3;
 	private bool respawning = false;
 	private ResizeInator resize;
 		
@@ -176,6 +177,8 @@ touchingRightWall = Physics2D.OverlapBox(
         return;
     }
 
+	
+
     respawning = true;
 
     transform.parent = null;
@@ -194,6 +197,13 @@ touchingRightWall = Physics2D.OverlapBox(
     resize.AnimateScale(
         Vector3.zero, despawnDuration
     );
+
+	if (lives < 0)
+		{
+			// Call gameOver UI
+		}
+	lives -= 1;
+	// Update life counter UI
 }
 
 	private void OnTriggerEnter2D(Collider2D C) {
