@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Design Doc Platformer.slnx"
+    "dotnet.defaultSolution": "Design-Doc-Platformer.slnx"
 }
