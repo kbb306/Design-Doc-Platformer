@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
     }
 
     private bool gameOver = false;
-    private bool levelComplete = false;
+    public bool levelComplete = false;
 
     public void GameOver()
     {

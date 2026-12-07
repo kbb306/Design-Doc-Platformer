@@ -43,7 +43,7 @@ public class PlatformerPlayer : Spawnable {
 	
 	void Update() {
 
-		if (respawning) {
+		if (respawning || GameManager.Instance.levelComplete) {
         return;
     }
 
