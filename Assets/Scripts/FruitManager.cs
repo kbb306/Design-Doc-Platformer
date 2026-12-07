@@ -20,7 +20,35 @@ public class FruitManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
+
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Get the terrain belonging to the new level.
+        terrainTilemap = FindFirstObjectByType<Tilemap>();
+
+        if (terrainTilemap == null)
+        {
+            Debug.LogWarning(
+                "No Tilemap found in scene: " + scene.name
+            );
+            return;
+        }
+
+        Spawner();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            Instance = null;
+        }
+    }
+
 
     public void AddFruit(int amount)
     {
