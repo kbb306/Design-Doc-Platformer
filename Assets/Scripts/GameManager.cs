@@ -52,24 +52,42 @@ public class GameManager : MonoBehaviour
         LoadLevel(0);
     }
 
+    private bool gameOver = false;
+    private bool levelComplete = false;
+
     public void GameOver()
     {
+        gameOver = true;
         UIManager.Instance.gOUp();
-        if (Keyboard.current.sKey.wasPressedThisFrame)
-        {
-            UIManager.Instance.goDown();
-            RestartLevel();
-        }
     }
 
     public void lComplete()
     {
+        levelComplete = true;
         UIManager.Instance.lCUp();
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current == null)
+            return;
+
         if (Keyboard.current.sKey.wasPressedThisFrame)
         {
-            UIManager.Instance.lCDown();
-            NextLevel();
+            if (gameOver)
+            {
+                gameOver = false;
+                UIManager.Instance.goDown();
+                RestartLevel();
+            }
+            else if (levelComplete)
+            {
+                levelComplete = false;
+                UIManager.Instance.lCDown();
+                NextLevel();
+            }
         }
     }
 }
+
 
