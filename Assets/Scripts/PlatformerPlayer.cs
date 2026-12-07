@@ -198,7 +198,7 @@ touchingRightWall = Physics2D.OverlapBox(
 		if (C.gameObject.tag == "Respawn")
 		{
 			spawnpoint = transform.position;
-			// Trigger checkpoint animaion
+			C.gameObject.GetComponent<Animator>().SetTrigger("touch");
 		}
     }
     private void OnTriggerExit2D(Collider2D C) {
