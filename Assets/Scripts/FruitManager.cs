@@ -81,12 +81,19 @@ public class FruitManager : MonoBehaviour
                 allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
             }
             
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0;
+     i < 10 && candidates.Count > 0 && allowed.Count > 0;
+     i++) {
             
                 Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
                 GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
                 candidates.Remove(randSpot);
-                randFruit.GetComponent<Fruit>().Spawn(randSpot);
+                GameObject spawnedFruit = Instantiate(
+                randFruit,
+                randSpot,
+                Quaternion.identity
+                );
+                spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
             }
     }
 }
