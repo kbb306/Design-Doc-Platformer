@@ -297,8 +297,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb9c036ad1f8c1943a5a8de1b9b2250f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  gameOver: {fileID: 0}
-  levelClear: {fileID: 0}
+  gameOver: {fileID: 981655317}
+  levelClear: {fileID: 1019773731}
 --- !u!4 &148999225
 Transform:
   m_ObjectHideFlags: 0
@@ -599,10 +599,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 723804679}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: -1000, y: -406}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &981655319
 MonoBehaviour:
@@ -674,10 +674,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 723804679}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: -1000, y: -406}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1019773733
 MonoBehaviour:
