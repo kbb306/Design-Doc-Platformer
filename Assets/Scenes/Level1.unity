@@ -503,6 +503,10 @@ PrefabInstance:
       propertyPath: terrainTilemap
       value: 
       objectReference: {fileID: 1948799948}
+    - target: {fileID: 8503563329000230807, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: spawnObstacles.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
