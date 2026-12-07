@@ -29,7 +29,13 @@ public class FruitManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         // Get the terrain belonging to the new level.
-        terrainTilemap = FindFirstObjectByType<Tilemap>();
+        terrainTilemap = FindObjectsByType<Tilemap>(
+        FindObjectsSortMode.None
+        ).FirstOrDefault(tilemap =>
+            tilemap.gameObject.scene == scene &&
+            tilemap.gameObject.layer == LayerMask.NameToLayer("Ground") &&
+            tilemap.GetComponent<TilemapCollider2D>() != null
+        );
 
         if (terrainTilemap == null)
         {
@@ -111,7 +117,7 @@ public class FruitManager : MonoBehaviour
             {
                 allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
             }
-            if (firstTry) {
+           
             for (int i = 0;
                 i < 10 && candidates.Count > 0 && allowed.Count > 0;
                 i++) {
@@ -125,8 +131,10 @@ public class FruitManager : MonoBehaviour
                     Quaternion.identity
                     );
                     spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
+                    if (firstTry) {
                     availableFruit += spawnedFruit.GetComponent<Fruit>().Points;
+                    }
                 }
             }
     }
-}
+
