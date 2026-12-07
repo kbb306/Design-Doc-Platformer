@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -49,6 +50,26 @@ public class GameManager : MonoBehaviour
     public void FirstLevel()
     {
         LoadLevel(0);
+    }
+
+    public void GameOver()
+    {
+        UIManager.Instance.gOUp();
+        if (Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            UIManager.Instance.goDown();
+            RestartLevel();
+        }
+    }
+
+    public void lComplete()
+    {
+        UIManager.Instance.lCUp();
+        if (Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            UIManager.Instance.lCDown();
+            NextLevel();
+        }
     }
 }
 

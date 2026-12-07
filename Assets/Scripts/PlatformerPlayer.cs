@@ -200,7 +200,7 @@ touchingRightWall = Physics2D.OverlapBox(
 
 	if (lives < 0)
 		{
-			// Call gameOver UI
+			
 		}
 	lives -= 1;
 	// Update life counter UI
