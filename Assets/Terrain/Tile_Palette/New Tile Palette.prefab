@@ -1592,6 +1592,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
+  - first: {x: -7, y: 7, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 151
+      m_TileSpriteIndex: 144
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 1
@@ -1896,6 +1906,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 33d1bdfb32ef294439ff971903a3fd0c, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 55320e7ddd557204997902e0aee96afa, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 553a6051f39b3b94db2e30f5f977fe82, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 397718093594370940, guid: 3e9c469017b16ee4089bfa5399696e78, type: 3}
@@ -2185,8 +2197,10 @@ Tilemap:
     m_Data: {fileID: 1959603752, guid: 3e9c469017b16ee4089bfa5399696e78, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -4874278423985981231, guid: 3e9c469017b16ee4089bfa5399696e78, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -6429493399158520243, guid: 079144de90e62d04bbdcd535668c6f75, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 155
+  - m_RefCount: 156
     m_Data:
       e00: 1
       e01: 0
@@ -2205,13 +2219,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 155
+  - m_RefCount: 156
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -7, y: -9, z: 0}
-  m_Size: {x: 22, y: 15, z: 1}
+  m_Size: {x: 22, y: 17, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -2332,7 +2346,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &5873868811214078978
+--- !u!114 &885334102234045385
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
