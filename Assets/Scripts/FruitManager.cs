@@ -10,6 +10,7 @@ public class FruitManager : MonoBehaviour
     public int totalFruit = 0;
     [SerializeField] private Tilemap terrainTilemap;
     [SerializeField] private LayerMask spawnObstacles;
+    private HashSet<int> populatedLevels = new HashSet<int>();
     public int availableFruit = 0;
 
     private void Awake()
@@ -87,6 +88,7 @@ public class FruitManager : MonoBehaviour
 
          HashSet<GameObject> allowed = new HashSet<GameObject>();
             int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
+            bool firstTry = populatedLevels.Add(currentSceneNumber);
             if (currentSceneNumber % 2 == 0)
             {
                 allowed.UnionWith(Fruits.Where(fruit =>
@@ -109,21 +111,22 @@ public class FruitManager : MonoBehaviour
             {
                 allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
             }
-            
+            if (firstTry) {
             for (int i = 0;
-     i < 10 && candidates.Count > 0 && allowed.Count > 0;
-     i++) {
-            
-                Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
-                GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
-                candidates.Remove(randSpot);
-                GameObject spawnedFruit = Instantiate(
-                randFruit,
-                randSpot,
-                Quaternion.identity
-                );
-                spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
-                availableFruit += 1;
+                i < 10 && candidates.Count > 0 && allowed.Count > 0;
+                i++) {
+                
+                    Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
+                    GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
+                    candidates.Remove(randSpot);
+                    GameObject spawnedFruit = Instantiate(
+                    randFruit,
+                    randSpot,
+                    Quaternion.identity
+                    );
+                    spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
+                    availableFruit += spawnedFruit.GetComponent<Fruit>().Points;
+                }
             }
     }
 }
