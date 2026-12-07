@@ -41,6 +41,11 @@ public class PlatformerPlayer : Spawnable {
 	}
 	
 	void Update() {
+
+		if (respawning) {
+        return;
+    }
+
 		float deltaX = (Keyboard.current.dKey.ReadValue() - Keyboard.current.aKey.ReadValue()) * speed;
 		wallJumpTimer -= Time.deltaTime;
 
