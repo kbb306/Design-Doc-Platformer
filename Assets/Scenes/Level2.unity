@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!4 &134155456 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6656106111794737517, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
-  m_PrefabInstance: {fileID: 1827878070827003621}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &615142725
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,7 +150,7 @@ Transform:
   m_LocalScale: {x: 3.3, y: 3.3, z: 3.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 134155456}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &615142727
 MonoBehaviour:
@@ -171,6 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
   parallaxEffect: 0.4
   infiniteHorizontal: 1
+  overlapPercent: 5
 --- !u!212 &615142728
 SpriteRenderer:
   serializedVersion: 2
@@ -261,7 +257,7 @@ Transform:
   m_LocalScale: {x: 1.65, y: 1.65, z: 1.65}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 134155456}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1394665321
 MonoBehaviour:
@@ -277,6 +273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
   parallaxEffect: 0.7
   infiniteHorizontal: 1
+  overlapPercent: 5
 --- !u!212 &1394665322
 SpriteRenderer:
   serializedVersion: 2
@@ -545,7 +542,7 @@ Transform:
   m_LocalScale: {x: 4.59, y: 4.59, z: 4.59}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 134155456}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2073656216
 MonoBehaviour:
@@ -561,6 +558,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
   parallaxEffect: 0.1
   infiniteHorizontal: 1
+  overlapPercent: 5
 --- !u!212 &2073656217
 SpriteRenderer:
   serializedVersion: 2
@@ -754,11 +752,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 286208714632988131, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
+    - target: {fileID: 5003538391626351763, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
       propertyPath: m_Name
-      value: Grid
+      value: Grid_prefab
       objectReference: {fileID: 0}
-    - target: {fileID: 997788605330714662, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
+    - target: {fileID: 6829148576960564729, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
@@ -7297,17 +7295,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6656106111794737517, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2073656215}
-    - targetCorrespondingSourceObject: {fileID: 6656106111794737517, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 6829148576960564729, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 615142726}
-    - targetCorrespondingSourceObject: {fileID: 6656106111794737517, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 6829148576960564729, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1394665320}
+    - targetCorrespondingSourceObject: {fileID: 6829148576960564729, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2073656215}
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: bb08e4fac11aaa74ea3adb0af8bedf83, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: c3ea8c7270dd2cb48b5cef76dbf1206a, type: 3}
 --- !u!1001 &6233400109579983748
 PrefabInstance:
   m_ObjectHideFlags: 0
