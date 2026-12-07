@@ -132,7 +132,7 @@ public class RockHeadTrap : MonoBehaviour
         if (isSlamming && collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("Player hit by Rock Head!");
-            // Call your player damage/respawn method here
+            collision.gameObject.GetComponent<PlatformerPlayer>().Die();
         }
     }
 }
