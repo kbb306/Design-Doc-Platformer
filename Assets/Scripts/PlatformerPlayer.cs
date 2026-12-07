@@ -198,11 +198,6 @@ touchingRightWall = Physics2D.OverlapBox(
         Vector3.zero, despawnDuration
     );
 
-	if (lives < 0)
-		{
-			GameManager.Instance.GameOver();
-			Destroy(gameObject);
-		}
 	lives -= 1;
 	// Update life counter UI
 }
@@ -263,7 +258,14 @@ public void FinishSpawn() {
     respawning = false;
 }
 
-public void FinishDespawn() {
+public void FinishDespawn()
+{
+    if (lives <= 0)
+    {
+        GameManager.Instance.GameOver();
+        return;
+    }
+
     Spawn(spawnpoint);
 }
 
