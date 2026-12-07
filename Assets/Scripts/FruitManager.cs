@@ -86,7 +86,12 @@ public class FruitManager : MonoBehaviour
                 Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
                 GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
                 candidates.Remove(randSpot);
-                randFruit.GetComponent<Fruit>().Spawn(randSpot);
+                GameObject spawnedFruit = Instantiate(
+                randFruit,
+                randSpot,
+                Quaternion.identity
+                );
+                spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
             }
     }
 }
