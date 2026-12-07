@@ -10,6 +10,7 @@ public class FruitManager : MonoBehaviour
     public int totalFruit = 0;
     [SerializeField] private Tilemap terrainTilemap;
     [SerializeField] private LayerMask spawnObstacles;
+    public int availableFruit;
 
     private void Awake()
     {
@@ -122,6 +123,7 @@ public class FruitManager : MonoBehaviour
                 Quaternion.identity
                 );
                 spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
+                availableFruit = i;
             }
     }
 }
