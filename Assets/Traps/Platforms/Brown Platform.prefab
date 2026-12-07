@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6877257338259773917}
   - component: {fileID: 4467095872078517202}
   - component: {fileID: -1793570262933858671}
+  - component: {fileID: 1805612341397499431}
   m_Layer: 0
   m_Name: Brown Platform
   m_TagString: Trap
@@ -114,3 +115,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1805612341397499431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73150467212385551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a047f1ab6b2144b46ace3ede06eacee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
+  finishPos: {x: 0, y: 0, z: 0}
+  speed: 0.5
