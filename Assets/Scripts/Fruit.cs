@@ -27,6 +27,7 @@ public class Fruit : Spawnable
         GetComponent<Collider2D>().enabled = false;
 
         FruitManager.Instance.AddFruit(points);
+        AudioManager.Instance?.PlayPickup();
 
         GetComponent<Animator>().SetTrigger("despawn");
 
