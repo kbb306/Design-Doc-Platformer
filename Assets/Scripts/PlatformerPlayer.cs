@@ -236,7 +236,7 @@ touchingRightWall = Physics2D.OverlapBox(
 }
 
 	public void Die() {
-    if (respawning) {
+    if (respawning || GameManager.Instance.levelComplete) {
         return;
     }
 
