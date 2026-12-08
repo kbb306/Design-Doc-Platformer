@@ -1,23 +1,27 @@
+
 using UnityEngine;
 
 public class Starter : MonoBehaviour
 {
-    private Vector3 location;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Spawn()
     {
-        location = transform.position;
-    }
+        GameObject prefab = Resources.Load<GameObject>(
+            "Main Characters/Ninja Frog/Player"
+        );
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+        if (prefab == null)
+        {
+            Debug.LogError("Player prefab not found!");
+            return;
+        }
 
-   public void Spawn()
-    {
-        GameObject Player = Instantiate(Resources.Load<GameObject>("Items/Main Characters/Ninja Frog"));
-        Player.GetComponent<PlatformerPlayer>().Spawn(location);
+        GameObject player = Instantiate(
+            prefab,
+            transform.position,
+            Quaternion.identity
+        );
+
+        player.GetComponent<PlatformerPlayer>()
+            .Spawn(transform.position);
     }
 }

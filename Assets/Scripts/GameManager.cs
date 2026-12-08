@@ -90,6 +90,34 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Starter start = FindFirstObjectByType<Starter>();
+
+        if (start != null)
+        {
+            start.Spawn();
+        }
+        else
+        {
+            Debug.LogError(
+                "No Start object found in scene: " + scene.name
+            );
+        }
+    }
+
 }
 
 

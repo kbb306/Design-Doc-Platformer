@@ -36,7 +36,7 @@ public class PlatformerPlayer : Spawnable {
 	
 
 
-	void Start() {
+	void Awake() {
 		box = GetComponent<BoxCollider2D>();
 		body = GetComponent<Rigidbody2D>();
 		anim = GetComponent<Animator>();
