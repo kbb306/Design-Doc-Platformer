@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class PlatformerPlayer : Spawnable {
 	public float speed = 4.5f;
@@ -25,6 +26,9 @@ public class PlatformerPlayer : Spawnable {
 	[SerializeField] private float spawnDuration = 2.5833333f;
 	[SerializeField] private float despawnDuration = 2.5833333f;
 
+	[SerializeField] private int fallDeathDistance = 3;
+	private float fallDeathY = float.NegativeInfinity;
+
 	private int lives = 3;
 	private bool respawning = false;
 	private ResizeInator resize;
@@ -38,6 +42,7 @@ public class PlatformerPlayer : Spawnable {
 		anim = GetComponent<Animator>();
 		spawnpoint = transform.position;
 		resize = GetComponent<ResizeInator>();
+		CalculateFallBoundary();
 		Spawn(spawnpoint);
 	}
 	
@@ -45,7 +50,14 @@ public class PlatformerPlayer : Spawnable {
 
 		if (respawning || GameManager.Instance.levelComplete) {
         return;
+    	}
+
+		 if (transform.position.y < fallDeathY)
+    {
+        Die();
+        return;
     }
+
 
 		float deltaX = (Keyboard.current.dKey.ReadValue() - Keyboard.current.aKey.ReadValue()) * speed;
 		wallJumpTimer -= Time.deltaTime;
@@ -171,6 +183,45 @@ touchingRightWall = Physics2D.OverlapBox(
 		}
 
 	}
+
+	private void CalculateFallBoundary()
+{
+    fallDeathY = float.PositiveInfinity;
+
+    foreach (Tilemap tilemap in
+        FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
+    {
+        if (tilemap.gameObject.scene != gameObject.scene)
+            continue;
+
+        if ((groundLayer.value &
+            (1 << tilemap.gameObject.layer)) == 0)
+            continue;
+
+        if (tilemap.GetComponent<TilemapCollider2D>() == null)
+            continue;
+
+        foreach (Vector3Int cell in
+            tilemap.cellBounds.allPositionsWithin)
+        {
+            if (!tilemap.HasTile(cell))
+                continue;
+
+            Vector3Int deathCell =
+                cell + Vector3Int.down * fallDeathDistance;
+
+            float deathY = tilemap.CellToWorld(deathCell).y;
+
+            fallDeathY = Mathf.Min(fallDeathY, deathY);
+        }
+    }
+
+    if (float.IsPositiveInfinity(fallDeathY))
+    {
+        fallDeathY = float.NegativeInfinity;
+        Debug.LogWarning("No ground tiles found!");
+    }
+}
 
 	public void Die() {
     if (respawning) {
