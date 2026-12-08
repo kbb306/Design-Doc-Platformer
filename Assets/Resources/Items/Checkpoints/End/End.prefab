@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -4396677953528097935}
   - component: {fileID: -9097675969748024157}
   - component: {fileID: 44086603493577545}
+  - component: {fileID: 3225136456646537975}
   m_Layer: 6
   m_Name: End
   m_TagString: Untagged
@@ -174,3 +175,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5466662ee5b965d4e8941243a8ea04fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
+--- !u!114 &3225136456646537975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800929207467799973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e15206463bd9d44b455b5638611c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Starter
+  location: {x: 0, y: 0, z: 0}

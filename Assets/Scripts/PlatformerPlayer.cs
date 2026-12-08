@@ -43,7 +43,7 @@ public class PlatformerPlayer : Spawnable {
 		spawnpoint = transform.position;
 		resize = GetComponent<ResizeInator>();
 		CalculateFallBoundary();
-		Spawn(spawnpoint);
+		//Spawn(spawnpoint);
 	}
 	
 	void Update() {
