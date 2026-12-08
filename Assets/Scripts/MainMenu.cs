@@ -7,7 +7,8 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-       GameManager.Instance.FirstLevel();
+       
+    SceneManager.LoadScene("Level1");
        // Needed level setup logic lives in this script.
     }
 
