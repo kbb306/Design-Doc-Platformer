@@ -158,7 +158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformerPlayer
   speed: 4.5
-  jumpForce: 12
+  jumpForce: 6
   maxJumps: 2
   wallJumpForceX: 8
   wallJumpForceY: 12
@@ -169,6 +169,7 @@ MonoBehaviour:
   normalScale: {x: 3, y: 3.8625, z: 1}
   spawnDuration: 2.5833333
   despawnDuration: 2.5833333
+  fallDeathDistance: 3
 --- !u!114 &-3688133619899584412
 MonoBehaviour:
   m_ObjectHideFlags: 0
