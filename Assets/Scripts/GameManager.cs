@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
 
         if (nextLevel >= SceneManager.sceneCountInBuildSettings)
         {
-            Debug.Log("All levels completed!");
+            LoadLevel(0);
             return;
         }
 
