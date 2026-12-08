@@ -122,6 +122,11 @@ touchingRightWall = Physics2D.OverlapBox(
     		jumpsUsed = 0;
 		}
 
+		if (!grounded && jumpsUsed > 0)
+		{
+			body.gravityScale = 1.5f;
+		}
+
 		if (Keyboard.current.spaceKey.wasPressedThisFrame) {
 			if (grounded && jumpsUsed == 0) {
 				body.AddForce(Vector2.up * jumpForce,
