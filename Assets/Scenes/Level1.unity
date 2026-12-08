@@ -1503,7 +1503,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c423c2b358f3a5d458882377dd8dbc1f, type: 3}
---- !u!1001 &1722876281
+--- !u!1001 &2036122086
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1555,9 +1555,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8503563329000230807, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
-      propertyPath: spawnObstacles.m_Bits
-      value: 64
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621623449146371439, guid: ce8ef3ac1cb27274982a1500edf3183d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -406
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1794,4 +1814,4 @@ SceneRoots:
   - {fileID: 148999225}
   - {fileID: 2052947281}
   - {fileID: 1081695256}
-  - {fileID: 1722876281}
+  - {fileID: 2036122086}
