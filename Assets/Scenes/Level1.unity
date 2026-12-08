@@ -2021,11 +2021,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 184379857051503513, guid: 5e09f3ea45d38ce4488016bd80f17e95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.4514885
+      value: -7.4
       objectReference: {fileID: 0}
     - target: {fileID: 184379857051503513, guid: 5e09f3ea45d38ce4488016bd80f17e95, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.05
+      value: 3.07
       objectReference: {fileID: 0}
     - target: {fileID: 184379857051503513, guid: 5e09f3ea45d38ce4488016bd80f17e95, type: 3}
       propertyPath: m_LocalPosition.z
