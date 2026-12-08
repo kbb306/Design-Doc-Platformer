@@ -23,6 +23,7 @@ public class Fruit : Spawnable
    private void OnTriggerEnter2D(Collider2D C) {
     if (C.gameObject.tag == "Player" &&
         GetComponent<Collider2D>().enabled) {
+        AudioManager.Instance.PlayPickup();
 
         GetComponent<Collider2D>().enabled = false;
 

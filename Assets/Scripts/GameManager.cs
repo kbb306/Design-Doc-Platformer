@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
             Debug.LogError("Invalid level index: " + levelIndex);
             return;
         }
-
+        AudioManager.Instance.ResumeMusic();
         SceneManager.LoadScene(levelIndex);
     }
 
@@ -58,12 +58,14 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         gameOver = true;
+        AudioManager.Instance.PlayGameOver();
         UIManager.Instance.gOUp();
     }
 
     public void lComplete()
     {
         levelComplete = true;
+        AudioManager.Instance.PlayLevelClear();
         UIManager.Instance.lCUp();
     }
 
