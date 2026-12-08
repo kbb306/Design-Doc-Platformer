@@ -539,11 +539,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1000
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -406
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -575,11 +575,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -500
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -203
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6471320287797521838, guid: a98bc9cf1e2d14f45ab1e9aebdc344d3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -654,11 +654,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1000
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -406
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_LocalPosition.x
@@ -690,11 +690,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -500
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -203
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8972461248981698437, guid: 5a7add7055efb2f40be55c672b65a174, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
