@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -50,5 +51,43 @@ public class GameManager : MonoBehaviour
     {
         LoadLevel(0);
     }
+
+    private bool gameOver = false;
+    public bool levelComplete = false;
+
+    public void GameOver()
+    {
+        gameOver = true;
+        UIManager.Instance.gOUp();
+    }
+
+    public void lComplete()
+    {
+        levelComplete = true;
+        UIManager.Instance.lCUp();
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            if (gameOver)
+            {
+                gameOver = false;
+                UIManager.Instance.goDown();
+                RestartLevel();
+            }
+            else if (levelComplete)
+            {
+                levelComplete = false;
+                UIManager.Instance.lCDown();
+                NextLevel();
+            }
+        }
+    }
 }
+
 

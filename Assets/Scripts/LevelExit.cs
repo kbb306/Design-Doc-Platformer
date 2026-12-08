@@ -25,6 +25,6 @@ public class LevelExit : MonoBehaviour
 
     public void finishExit()
     {
-        GameManager.Instance.NextLevel();
+        GameManager.Instance.lComplete();
     }
 }

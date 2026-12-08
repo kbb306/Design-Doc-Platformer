@@ -5,6 +5,8 @@ public class UIManager : MonoBehaviour
 {
     // Singleton instance so other managers can easily reach it
     public static UIManager Instance { get; private set; }
+    [SerializeField] private GameObject gameOver;
+    [SerializeField] private GameObject levelClear;
 
     [Header("UI Text References")]
     [SerializeField] private TMP_Text scoreText;
@@ -58,4 +60,25 @@ public class UIManager : MonoBehaviour
             livesText.text = "Lives: " + currentLives;
         }
     }
+
+    public void gOUp()
+    {
+        gameOver.SetActive(true);
+    }
+
+    public void goDown()
+    {
+        gameOver.SetActive(false);
+    }
+
+    public void lCUp()
+    {
+        levelClear.SetActive(true);
+    }
+
+    public void lCDown()
+    {
+        levelClear.SetActive(false);
+    }
+    
 }
