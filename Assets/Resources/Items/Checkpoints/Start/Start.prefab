@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 184379857051503513}
   - component: {fileID: 8228302119170144206}
   - component: {fileID: 229001659274532613}
+  - component: {fileID: -2428750740007191473}
   m_Layer: 6
   m_Name: Start
   m_TagString: Untagged
@@ -104,3 +105,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46e15206463bd9d44b455b5638611c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Starter
+--- !u!95 &-2428750740007191473
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 227234428817420655}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a059c63b548b41341987c645a1153d17, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
