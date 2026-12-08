@@ -28,13 +28,40 @@ public class FruitManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Get the terrain belonging to the new level.
-        terrainTilemap = FindFirstObjectByType<Tilemap>();
+        if (terrainTilemap != null && terrainTilemap.gameObject.scene != scene)
+        {
+            terrainTilemap = null;
+        }
+
+        if (terrainTilemap == null)
+        {
+            int groundLayer = LayerMask.NameToLayer("Ground");
+            foreach (Tilemap tilemap in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
+            {
+                if (tilemap.gameObject.scene != scene ||
+                    tilemap.gameObject.layer != groundLayer ||
+                    tilemap.GetComponent<TilemapCollider2D>() == null)
+                {
+                    continue;
+                }
+
+                if (terrainTilemap != null)
+                {
+                    Debug.LogWarning("Multiple Ground tilemaps found in " + scene.name +
+                        ". Assign Terrain Tilemap on FruitManager explicitly.", this);
+                    terrainTilemap = null;
+                    return;
+                }
+
+                terrainTilemap = tilemap;
+            }
+        }
 
         if (terrainTilemap == null)
         {
             Debug.LogWarning(
-                "No Tilemap found in scene: " + scene.name
+                "No Ground tilemap with a TilemapCollider2D found in scene: " + scene.name +
+                ". Assign Terrain Tilemap on FruitManager explicitly.", this
             );
             return;
         }
@@ -55,16 +82,41 @@ public class FruitManager : MonoBehaviour
     public void AddFruit(int amount)
     {
         totalFruit += amount;
-        // You will call UIManager.Instance here later to update the screen
+        if (UIManager.Instance == null)
+        {
+            Debug.LogWarning("Score updated, but no UIManager is available to display it.", this);
+            return;
+        }
+
+        UIManager.Instance.UpdateScore(totalFruit);
     }
 
     public void Spawner()
     {
-        //Call this when a new scene is loaded.
+        int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
+        if (populatedLevels.Contains(currentSceneNumber))
+        {
+            return;
+        }
+
+        if (terrainTilemap == null)
+        {
+            Debug.LogWarning("Cannot spawn fruit without a Terrain Tilemap.", this);
+            return;
+        }
 
         HashSet<Vector3> candidates = new HashSet<Vector3>();
         GameObject[] Fruits = Resources.LoadAll<GameObject>("Items/Fruits");
-        foreach (Vector3Int cell in terrainTilemap.cellBounds.allPositionsWithin)
+        if (Fruits.Length == 0)
+        {
+            Debug.LogWarning("No fruit prefabs found in Resources/Items/Fruits.", this);
+            return;
+        }
+
+        BoundsInt spawnBounds = terrainTilemap.cellBounds;
+        // The empty cells above the highest tiles are outside cellBounds.
+        spawnBounds.size += Vector3Int.up;
+        foreach (Vector3Int cell in spawnBounds.allPositionsWithin)
         {
             Vector3Int below = cell + Vector3Int.down;
 
@@ -86,47 +138,54 @@ public class FruitManager : MonoBehaviour
             
         }
 
-         HashSet<GameObject> allowed = new HashSet<GameObject>();
-            int currentSceneNumber = SceneManager.GetActiveScene().buildIndex;
-            bool firstTry = populatedLevels.Add(currentSceneNumber);
-            if (currentSceneNumber % 2 == 0)
-            {
-                allowed.UnionWith(Fruits.Where(fruit =>
+        if (candidates.Count == 0)
+        {
+            Debug.LogWarning("No unblocked fruit spawn positions found above tiles in " +
+                terrainTilemap.name + ". Check Terrain Tilemap and Spawn Obstacles.", this);
+            return;
+        }
+
+        HashSet<GameObject> allowed = new HashSet<GameObject>();
+        if (currentSceneNumber % 2 == 0)
+        {
+            allowed.UnionWith(Fruits.Where(fruit =>
                 fruit.name == "Apple" ||
                 fruit.name == "Bananas" ||
                 fruit.name == "Cherries" ||
                 fruit.name == "Kiwi"));
-            }
-
-            else
-            {
-                allowed.UnionWith(Fruits.Where(fruit =>
+        }
+        else
+        {
+            allowed.UnionWith(Fruits.Where(fruit =>
                 fruit.name == "Strawberry" ||
                 fruit.name == "Orange" ||
                 fruit.name == "Pineapple" ||
                 fruit.name == "Melon"));
-            }
+        }
 
-            if (currentSceneNumber < 3)
-            {
-                allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
-            }
-            if (firstTry) {
-            for (int i = 0;
-                i < 10 && candidates.Count > 0 && allowed.Count > 0;
-                i++) {
-                
-                    Vector3 randSpot = candidates.ElementAt(Random.Range(0,candidates.Count));
-                    GameObject randFruit = allowed.ElementAt(Random.Range(0,allowed.Count));
-                    candidates.Remove(randSpot);
-                    GameObject spawnedFruit = Instantiate(
-                    randFruit,
-                    randSpot,
-                    Quaternion.identity
-                    );
-                    spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
-                    availableFruit += spawnedFruit.GetComponent<Fruit>().Points;
-                }
-            }
+        if (currentSceneNumber < 3)
+        {
+            allowed.RemoveWhere(fruit => fruit.GetComponent<Fruit>().Points >= 5);
+        }
+        if (allowed.Count == 0)
+        {
+            Debug.LogWarning("No fruit prefabs qualify for this level's fruit and points rules.", this);
+            return;
+        }
+
+        for (int i = 0; i < 10 && candidates.Count > 0 && allowed.Count > 0; i++)
+        {
+            Vector3 randSpot = candidates.ElementAt(Random.Range(0, candidates.Count));
+            GameObject randFruit = allowed.ElementAt(Random.Range(0, allowed.Count));
+            candidates.Remove(randSpot);
+            GameObject spawnedFruit = Instantiate(
+                randFruit,
+                randSpot,
+                Quaternion.identity
+            );
+            spawnedFruit.GetComponent<Fruit>().Spawn(randSpot);
+            availableFruit += spawnedFruit.GetComponent<Fruit>().Points;
+        }
+        populatedLevels.Add(currentSceneNumber);
     }
 }
