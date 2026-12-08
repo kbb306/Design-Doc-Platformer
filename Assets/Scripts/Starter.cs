@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class Starter : MonoBehaviour
 {
+    private Animator anim;
+    void Start()
+    {
+        anim = GetComponent<Animator>();
+    }
     public void Spawn()
     {
         GameObject prefab = Resources.Load<GameObject>(
@@ -20,6 +25,8 @@ public class Starter : MonoBehaviour
             transform.position,
             Quaternion.identity
         );
+
+        anim.SetTrigger("gamestart");
 
         player.GetComponent<PlatformerPlayer>()
             .Spawn(transform.position);
