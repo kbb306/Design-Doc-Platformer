@@ -1,15 +1,14 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private string firstLevelSceneName = "Level1";
     [SerializeField] private string optionsSceneName = "Options";
     [SerializeField] private string uselessButtonSceneName = "UselessButton";
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(firstLevelSceneName);
+       GameManager.Instance.FirstLevel();
+       // Needed level setup logic lives in this script.
     }
 
     public void QuitGame()
