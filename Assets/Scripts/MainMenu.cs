@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string firstLevelSceneName = "Level1";
     [SerializeField] private string optionsSceneName = "Options";
-    [SerializeField] private string uselessButtonSceneName = "UselessButton";
+    [SerializeField] private string uselessButtonSceneName = "UselessScene";
 
     public void PlayGame()
     {
@@ -32,7 +32,7 @@ public class MainMenu : MonoBehaviour
         Debug.Log("Useless button activated");
 
         // Load the useless button scene
-        //SceneManager.LoadScene(uselessButtonSceneName);
+        SceneManager.LoadScene(uselessButtonSceneName);
     }
 
 
