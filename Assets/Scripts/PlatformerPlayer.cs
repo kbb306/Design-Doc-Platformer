@@ -36,14 +36,14 @@ public class PlatformerPlayer : Spawnable {
 	
 
 
-	void Start() {
+	void Awake() {
 		box = GetComponent<BoxCollider2D>();
 		body = GetComponent<Rigidbody2D>();
 		anim = GetComponent<Animator>();
 		spawnpoint = transform.position;
 		resize = GetComponent<ResizeInator>();
 		CalculateFallBoundary();
-		Spawn(spawnpoint);
+		//Spawn(spawnpoint);
 	}
 	
 	void Update() {
@@ -130,6 +130,7 @@ touchingRightWall = Physics2D.OverlapBox(
 				jumpsUsed = 1;
 				grounded = false;
 				anim.SetTrigger("jump");
+				AudioManager.Instance.PlayJump();
 			}
 
 			else if (!grounded &&
@@ -154,6 +155,7 @@ touchingRightWall = Physics2D.OverlapBox(
 			GetComponent<SpriteRenderer>().flipX = direction < 0;
 
 			anim.SetTrigger("walljump");
+			AudioManager.Instance.PlayJump();
 }
 
 			else if (jumpsUsed == 1 && jumpsUsed < maxJumps) {
@@ -167,6 +169,7 @@ touchingRightWall = Physics2D.OverlapBox(
 				jumpsUsed = 2;
 				grounded = false;
 				anim.SetTrigger("doublejump");
+				AudioManager.Instance.PlayJump();
 			}
 		}
 
@@ -244,6 +247,7 @@ touchingRightWall = Physics2D.OverlapBox(
     anim.ResetTrigger("spawn");
 
     anim.SetTrigger("despawn");
+	AudioManager.Instance.PlayDeath();
 
     resize.AnimateScale(
         Vector3.zero, despawnDuration
@@ -296,6 +300,7 @@ touchingRightWall = Physics2D.OverlapBox(
     base.Spawn(point);
 
     anim.SetTrigger("spawn");
+	AudioManager.Instance.PlayRespawn();
 
     resize.AnimateScale(
         normalScale, spawnDuration
