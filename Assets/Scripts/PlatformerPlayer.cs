@@ -122,9 +122,13 @@ touchingRightWall = Physics2D.OverlapBox(
     		jumpsUsed = 0;
 		}
 
-		if (!grounded && jumpsUsed > 0)
+		if (!grounded && jumpsUsed > 1 && body.linearVelocity.y < 0f)
 		{
 			body.gravityScale = 1.5f;
+		}
+		else
+		{
+			body.gravityScale = 1.0f;
 		}
 
 		if (Keyboard.current.spaceKey.wasPressedThisFrame) {
