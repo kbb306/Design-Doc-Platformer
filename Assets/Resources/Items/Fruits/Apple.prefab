@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fruit
   points: 1
-  normalScale: {x: 1, y: 1, z: 1}
+  normalScale: {x: 3, y: 3, z: 1}
   spawnDuration: 2.5833333
   despawnDuration: 0.4166667
 --- !u!58 &2305111105054220685
