@@ -26,7 +26,6 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.ResumeGameplayMusic();
         SceneManager.LoadScene(levelIndex);
     }
 
@@ -59,14 +58,12 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         gameOver = true;
-        AudioManager.Instance?.PlayGameOver();
         UIManager.Instance.gOUp();
     }
 
     public void lComplete()
     {
         levelComplete = true;
-        AudioManager.Instance?.PlayLevelClear();
         UIManager.Instance.lCUp();
     }
 
