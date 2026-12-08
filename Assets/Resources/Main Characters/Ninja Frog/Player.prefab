@@ -161,7 +161,7 @@ MonoBehaviour:
   jumpForce: 6
   maxJumps: 2
   wallJumpForceX: 8
-  wallJumpForceY: 12
+  wallJumpForceY: 8
   wallJumpDuration: 0.2
   groundLayer:
     serializedVersion: 2
