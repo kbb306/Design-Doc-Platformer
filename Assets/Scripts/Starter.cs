@@ -4,7 +4,7 @@ using UnityEngine;
 public class Starter : MonoBehaviour
 {
     private Animator anim;
-    void Start()
+    void Awake()
     {
         anim = GetComponent<Animator>();
     }
@@ -25,6 +25,13 @@ public class Starter : MonoBehaviour
             transform.position,
             Quaternion.identity
         );
+
+        FollowCam cam = FindFirstObjectByType<FollowCam>();
+
+        if (cam != null)
+        {
+            cam.target = player.transform;
+        }
 
         anim.SetTrigger("gamestart");
 

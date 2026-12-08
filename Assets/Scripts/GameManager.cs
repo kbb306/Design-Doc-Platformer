@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
 
     public void FirstLevel()
     {
-        LoadLevel(0);
+        LoadLevel(3);
     }
 
     private bool gameOver = false;
