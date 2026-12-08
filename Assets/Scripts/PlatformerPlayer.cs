@@ -250,7 +250,7 @@ touchingRightWall = Physics2D.OverlapBox(
     );
 
 	lives -= 1;
-	// Update life counter UI
+	UIManager.Instance.UpdateLives(lives);
 }
 
 	private void OnTriggerEnter2D(Collider2D C) {
